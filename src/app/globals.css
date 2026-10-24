@@ -1,1 +1,64 @@
 @import "tailwindcss";
+
+@theme {
+  --color-papel: #f2eee6;
+  --color-tinta: #151412;
+  --color-azul: #2b3bff;
+  --color-linea: #cfc8bb;
+  --color-tinta-suave: #575551;
+  --color-azul-claro: #8c96ff;
+
+  --ease-plano: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --text-hero: clamp(3.5rem, 11vw, 10rem);
+  --text-hero--line-height: 0.9;
+  --text-hero--letter-spacing: -0.03em;
+  --text-section: clamp(2.5rem, 6vw, 5.5rem);
+  --text-section--line-height: 0.95;
+  --text-section--letter-spacing: -0.02em;
+}
+
+/* Las familias apuntan a las variables que define next/font en <html>. */
+@theme inline {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    --header-h: 4.5rem;
+  }
+
+  html {
+    background-color: var(--color-papel);
+    color: var(--color-tinta);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  /* Palabras largas en tipografía grande: cortar antes que desbordar a 360 px. */
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-azul);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
