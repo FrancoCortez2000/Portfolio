@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { Footer } from '@/components/layout/Footer';
+import { Header } from '@/components/layout/Header';
 import { fontVariables } from '@/lib/fonts';
 import { getSiteUrl } from '@/lib/site-url';
 import './globals.css';
@@ -11,7 +13,19 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="es-AR" className={fontVariables} suppressHydrationWarning>
-      <body className="bg-papel text-tinta antialiased">{children}</body>
+      <body className="bg-papel text-tinta antialiased">
+        <a
+          href="#contenido"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-60 focus:bg-tinta focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:tracking-[0.14em] focus:text-papel focus:uppercase"
+        >
+          Saltar al contenido
+        </a>
+        <Header />
+        <main id="contenido" tabIndex={-1} className="focus:outline-none">
+          {children}
+        </main>
+        <Footer />
+      </body>
     </html>
   );
 }

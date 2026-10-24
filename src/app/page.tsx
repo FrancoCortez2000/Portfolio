@@ -1,7 +1,30 @@
+import { Section } from '@/components/ui/Section';
+import type { SectionId } from '@/content/site';
+
+// Secciones provisorias: cada tarea del plan reemplaza una por su versión real.
+const shells: Array<{ id: SectionId; title: string }> = [
+  { id: 'inicio', title: 'Inicio' },
+  { id: 'proyectos', title: 'Proyectos' },
+  { id: 'servicios', title: 'Servicios' },
+  { id: 'sobre-mi', title: 'Sobre mí' },
+  { id: 'contacto', title: 'Contacto' },
+];
+
 export default function Home() {
   return (
-    <main>
-      <div>Hello world!</div>
-    </main>
+    <>
+      {shells.map((shell) => (
+        <Section
+          key={shell.id}
+          id={shell.id}
+          tone={shell.id === 'contacto' ? 'tinta' : 'papel'}
+          className="min-h-svh px-4 py-24 md:px-8"
+        >
+          <h2 id={`${shell.id}-title`} className="font-display text-section font-semibold">
+            {shell.title}
+          </h2>
+        </Section>
+      ))}
+    </>
   );
 }
