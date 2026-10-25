@@ -19,7 +19,6 @@ export function ProjectPlate({ project, reverse }: Props) {
   const sheet: Array<[string, string]> = [
     ['Rubro', formatSector(project)],
     ['Rol', project.role],
-    ['Año', project.year],
     ['Stack', project.stack.join(' · ')],
   ];
 

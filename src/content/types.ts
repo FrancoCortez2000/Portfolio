@@ -11,7 +11,6 @@ export interface Project {
   /** true: la ficha dice "<rubro> · proyecto demostrativo". */
   isDemo: boolean;
   role: string;
-  year: string;
   stack: string[];
   /** Sin url no se muestra "Ver sitio". */
   url?: string;

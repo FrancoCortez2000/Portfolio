@@ -110,7 +110,7 @@ Cada lámina contiene:
 - Nombre del proyecto como título, sin numeración ni rótulos decorativos.
 - Captura grande de escritorio dentro de un marco de navegador minimalista, más una captura de móvil superpuesta en una esquina.
 - Descripción de 2–3 líneas como máximo.
-- Ficha técnica en mono: **Rubro**, **Rol**, **Año**, **Stack**.
+- Ficha técnica en mono: **Rubro**, **Rol**, **Stack**. Sin año (decisión del usuario, 2026-10-25). Rol en ambos proyectos: "Diseño y desarrollo". Enlace de Plásticos Florida confirmado: https://plasticos-florida.vercel.app/.
 - Enlace "Ver sitio ↗" (abre en pestaña nueva, con indicación accesible de ello).
 
 Disposición: en escritorio, imagen y ficha alternan de lado en cada lámina; en móvil, imagen arriba y ficha debajo.

@@ -25,8 +25,7 @@ export function ProjectIndex({ projects }: Props) {
           >
             <span className="font-display text-xl font-semibold md:col-span-4">{project.name}</span>
             <span className="text-sm text-tinta-suave md:col-span-3">{formatSector(project)}</span>
-            <span className="font-mono text-xs text-tinta-suave md:col-span-3">{project.stack.join(' · ')}</span>
-            <span className="font-mono text-xs text-tinta-suave md:col-span-1">{project.year}</span>
+            <span className="font-mono text-xs text-tinta-suave md:col-span-4">{project.stack.join(' · ')}</span>
             {project.url && (
               <ExternalLink
                 href={project.url}

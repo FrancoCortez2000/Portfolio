@@ -15,8 +15,8 @@ describe('ProjectPlate', () => {
     const terms = screen.getAllByRole('term').map((dt) => dt.textContent);
     const definitions = screen.getAllByRole('definition').map((dd) => dd.textContent);
 
-    expect(terms).toEqual(['Rubro', 'Rol', 'Año', 'Stack']);
-    expect(definitions).toEqual(['Industria', 'Diseño y desarrollo', '2025', 'Next.js · Tailwind CSS · Vercel']);
+    expect(terms).toEqual(['Rubro', 'Rol', 'Stack']);
+    expect(definitions).toEqual(['Industria', 'Diseño y desarrollo', 'Next.js · Tailwind CSS · Vercel']);
   });
 
   it('marks demo projects in the sector', () => {

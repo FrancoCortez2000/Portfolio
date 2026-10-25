@@ -13,7 +13,6 @@ const base: Project = {
   sector: 'Industria',
   isDemo: false,
   role: 'Diseño y desarrollo',
-  year: '2025',
   stack: ['Next.js'],
   url: 'https://a.com',
   featured: true,

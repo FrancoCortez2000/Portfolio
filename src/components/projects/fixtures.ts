@@ -11,7 +11,6 @@ export const projectFixture: Project = {
   sector: 'Industria',
   isDemo: false,
   role: 'Diseño y desarrollo',
-  year: '2025',
   stack: ['Next.js', 'Tailwind CSS', 'Vercel'],
   url: 'https://plasticos-florida.vercel.app/',
   featured: true,
