@@ -1,7 +1,6 @@
 import { About } from '@/components/sections/About';
 import { Hero } from '@/components/sections/Hero';
 import { Projects } from '@/components/sections/Projects';
-import { Services } from '@/components/sections/Services';
 import { Section } from '@/components/ui/Section';
 import type { SectionId } from '@/content/site';
 
@@ -15,7 +14,6 @@ export default function Home() {
     <>
       <Hero />
       <Projects />
-      <Services />
       <About />
       {shells.map((shell) => (
         <Section

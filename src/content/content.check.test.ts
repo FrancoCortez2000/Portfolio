@@ -2,7 +2,6 @@ import { expect, it } from 'vitest';
 import { findPlaceholders } from '@/lib/placeholders';
 import { about } from './about';
 import { projects } from './projects';
-import { processSteps, services } from './services';
 import { site } from './site';
 
 /*
@@ -10,7 +9,7 @@ import { site } from './site';
  * Con `npm run check:content` (CHECK_CONTENT=1) falla si queda alguno; en `npm test` solo avisa.
  */
 it('no quedan marcadores de contenido pendiente', () => {
-  const pending = findPlaceholders({ site, projects, services, processSteps, about });
+  const pending = findPlaceholders({ site, projects, about });
 
   if (process.env.CHECK_CONTENT === '1') {
     expect(pending).toEqual([]);

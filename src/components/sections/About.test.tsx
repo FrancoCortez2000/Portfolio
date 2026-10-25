@@ -10,10 +10,9 @@ const data: typeof about = {
   bio: ['Primer párrafo.', 'Segundo párrafo.'],
   photo: null,
   skills: [
-    { name: 'Diseño', items: ['Figma'] },
-    { name: 'Frontend', items: ['HTML', 'CSS'] },
-    { name: 'Backend', items: ['Supabase'] },
-    { name: 'Herramientas', items: ['Vercel', 'Git'] },
+    { name: 'Desarrollo Frontend', items: ['HTML', 'CSS'] },
+    { name: 'Desarrollo Backend', items: ['Supabase'] },
+    { name: 'Herramientas y DevOps', items: ['Vercel', 'CI/CD (GitHub Actions)'] },
   ],
 };
 

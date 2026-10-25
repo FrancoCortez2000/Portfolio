@@ -9,7 +9,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: '[Tu nombre] — Diseño y desarrollo web',
+  title: 'Franco Cortez — Diseño y desarrollo web',
 };
 
 // Las entradas solo ocultan contenido con JavaScript y IntersectionObserver (clase `js`).

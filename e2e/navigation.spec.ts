@@ -15,6 +15,16 @@ test('nav link starts the section right below the fixed header', async ({ page, 
   expect(Math.abs(sectionTop - (await headerHeight(page)))).toBeLessThanOrEqual(2);
 });
 
+test('nav lists the page sections in order, each pointing to a section that exists', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'La navegación de escritorio no se muestra en móvil');
+  await page.goto('/');
+  const links = page.getByRole('navigation', { name: 'Principal' }).getByRole('link');
+  await expect(links).toHaveText(['Proyectos', 'Sobre mí', 'Contacto']);
+  for (const href of await links.evaluateAll((els) => els.map((el) => el.getAttribute('href')!))) {
+    await expect(page.locator(href)).toHaveCount(1);
+  }
+});
+
 test('direct load of /#proyectos starts the section right below the header', async ({ page }) => {
   await page.goto('/#proyectos');
   await waitForScrollToSettle(page);
@@ -45,8 +55,8 @@ test('active nav link follows the visible section', async ({ page, isMobile }) =
   test.skip(isMobile, 'La navegación de escritorio no se muestra en móvil');
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Principal' });
-  await nav.getByRole('link', { name: 'Servicios' }).click();
+  await nav.getByRole('link', { name: 'Sobre mí' }).click();
   await waitForScrollToSettle(page);
-  await expect(nav.getByRole('link', { name: 'Servicios' })).toHaveAttribute('aria-current', 'location');
+  await expect(nav.getByRole('link', { name: 'Sobre mí' })).toHaveAttribute('aria-current', 'location');
   await expect(nav.getByRole('link', { name: 'Proyectos' })).not.toHaveAttribute('aria-current', 'location');
 });

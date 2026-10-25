@@ -12,8 +12,8 @@ function renderSections() {
   render(
     <>
       <section id="proyectos" />
-      <section id="servicios" />
-      <Probe ids={['proyectos', 'servicios']} />
+      <section id="sobre-mi" />
+      <Probe ids={['proyectos', 'sobre-mi']} />
     </>,
   );
 }
@@ -26,8 +26,8 @@ describe('useActiveSection', () => {
 
   it('returns the id of the section crossing the middle band', () => {
     renderSections();
-    triggerIntersection(document.getElementById('servicios')!, true);
-    expect(screen.getByTestId('active')).toHaveTextContent('servicios');
+    triggerIntersection(document.getElementById('sobre-mi')!, true);
+    expect(screen.getByTestId('active')).toHaveTextContent('sobre-mi');
     triggerIntersection(document.getElementById('proyectos')!, true);
     expect(screen.getByTestId('active')).toHaveTextContent('proyectos');
   });

@@ -41,11 +41,12 @@ export function About({ data = about, name = site.name }: Props = {}) {
           </Reveal>
         </div>
 
-        <div className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-8">
+        <div className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 md:gap-8">
           {skills.map((group) => {
-            const id = `habilidades-${group.name.toLowerCase()}`;
+            const id = `habilidades-${group.name.toLowerCase().replaceAll(' ', '-')}`;
             return (
-              <div key={group.name} className="border-t border-linea pt-5">
+              // En dos columnas, un grupo que queda solo en la última fila toma todo el ancho.
+              <div key={group.name} className="border-t border-linea pt-5 last:odd:col-span-2 md:last:odd:col-span-1">
                 <h3 id={id} className="font-semibold">
                   {group.name}
                 </h3>

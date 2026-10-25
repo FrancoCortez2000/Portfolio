@@ -3,6 +3,7 @@
 Fecha: 2026-10-23
 Estado: aprobado por el usuario el 2026-10-23 como base para empezar; se irá refinando etapa por etapa. Contenido personal pendiente.
 Revisión 2026-10-24 (checkpoint de la etapa 2): el usuario pidió una estética **limpia** ("a veces menos es más"). Se quitan la retícula de fondo, las cotas con medidas, las anotaciones técnicas decorativas y el modo plano; cambia el titular del hero (§5.3).
+Revisión 2026-10-25 (checkpoint de la etapa 4): el usuario firma como **Franco Cortez**. Se quitan la sección Servicios y «Cómo trabajo»: lo que ofrece se cuenta en el párrafo de Sobre mí (§6.3). Las habilidades son las que indicó el usuario, en tres grupos (§6.4). Sin foto por ahora.
 
 ## 1. Intención
 
@@ -46,12 +47,12 @@ Decidido: **one page** con navegación por anclas. Razones: el recorrido de un c
 
 | # | Ancla | Sección | Contenido |
 |---|---|---|---|
-| — | — | Encabezado fijo | Nombre o logo, enlaces Proyectos · Servicios · Sobre mí · Contacto, botón "Hablemos". |
+| — | — | Encabezado fijo | Nombre, enlaces Proyectos · Sobre mí · Contacto, botón "Hablemos". |
 | 00 | `#inicio` | Hero | Titular, frase de propuesta y dos botones. |
 | 01 | `#proyectos` | Proyectos | Láminas grandes numeradas; Plásticos Florida primero. |
-| 02 | `#servicios` | Servicios | 3–4 servicios + forma de trabajar en pasos. |
-| 03 | `#sobre-mi` | Sobre mí | Párrafo breve, foto opcional, habilidades agrupadas. |
-| 04 | `#contacto` | Contacto | Sección invertida (fondo tinta), canales y formulario corto. |
+| — | — | ~~Servicios~~ | Quitada el 2026-10-25: lo que ofrece va en Sobre mí. |
+| 02 | `#sobre-mi` | Sobre mí | Párrafo breve (incluye lo que ofrece), foto opcional, habilidades agrupadas. |
+| 03 | `#contacto` | Contacto | Sección invertida (fondo tinta), canales y formulario corto. |
 | — | — | Pie | Nombre, enlaces, "volver arriba", año. |
 
 Además: página 404 con la misma identidad (mensaje breve y botón para volver).
@@ -147,14 +148,13 @@ Los proyectos se definen en un archivo de datos tipado (p. ej. `src/content/proj
 
 Capturas: las genera el constructor con un navegador sin interfaz (escritorio 1440 px de ancho, página completa; móvil 390 px), en WebP/AVIF vía `next/image`.
 
-### 6.3 Servicios
-- 3–4 servicios definidos por el usuario, cada uno con nombre y una línea de descripción.
-- "Cómo trabajo": los pasos del proceso del usuario, numerados porque son una secuencia (horizontal en escritorio, vertical en móvil). Propuesta a confirmar: Charla inicial → Diseño → Desarrollo → Lanzamiento.
+### 6.3 Servicios — quitada (2026-10-25)
+El usuario decidió que lo que ofrece entra en el párrafo de Sobre mí y que «Cómo trabajo» no va. No hay sección propia ni enlace en el menú.
 
 ### 6.4 Sobre mí
-- Un párrafo breve en primera persona, escrito a partir de lo que dé el usuario.
+- Un párrafo breve en primera persona, escrito a partir de lo que dé el usuario: quién es, qué hace y qué ofrece.
 - Foto opcional, tratada en duotono tinta/papel para integrarse a la paleta.
-- Habilidades en grupos (Diseño, Frontend, Backend, Herramientas) como listas en mono. Sin barras de porcentaje, niveles ni cifras.
+- Habilidades en tres grupos, con los nombres y el contenido que dio el usuario: Desarrollo Frontend (React, Next.js, Vue.js, HTML, CSS, Tailwind CSS, Framer Motion), Desarrollo Backend (TypeScript, JavaScript, Node.js, Python, PHP, Laravel, PostgreSQL, MySQL, Supabase) y Herramientas y DevOps (Docker, Git, CI/CD (GitHub Actions), Linux/Bash, n8n, Vercel). Listas en mono, sin íconos, barras de porcentaje, niveles ni cifras.
 
 ### 6.5 Contacto
 - Sección invertida (fondo tinta). Titular grande: "¿Tenés un proyecto? *Hablemos.*"
@@ -173,17 +173,17 @@ Contradice el criterio limpio de §5.3.
 - `next/font` para las cuatro fuentes; `next/image` para imágenes.
 - SEO: metadatos completos, imagen Open Graph generada con `next/og` usando la identidad visual, `sitemap.xml`, `robots.txt`, JSON-LD de tipo `Person`.
 - Deploy en Vercel. El usuario todavía no tiene dominio: se publica en un subdominio de `vercel.app` y la URL base del sitio (metadatos, canonical, sitemap, imagen OG, JSON-LD) sale de una sola variable de entorno, para cambiarla cuando haya dominio propio.
-- Contenido (proyectos, servicios, habilidades, contacto) en archivos de datos tipados bajo `src/content/`.
+- Contenido (proyectos, sobre mí, habilidades, contacto) en archivos de datos tipados bajo `src/content/`.
 
 ## 8. Contenido pendiente del usuario
 
-1. Nombre o marca a mostrar, y logo si existe (si no hay, se diseña un monograma con la tipografía display).
+1. ~~Nombre o marca~~ — Franco Cortez (2026-10-25).
 2. Otros proyectos: nombre, enlace, rubro, rol, año y stack de cada uno.
 3. Plásticos Florida: rol, año y qué enlace mostrar. El canonical del sitio apunta a `plasticosflorida.com.ar`, pero al 2026-10-23 ese dominio servía otro sitio desde otro servidor (no Vercel).
-4. Servicios concretos que ofrece y su proceso de trabajo real.
-5. Texto o datos para "Sobre mí" y lista de habilidades.
+4. ~~Servicios y proceso~~ — no van como sección (2026-10-25); lo que ofrece entra en el párrafo de Sobre mí.
+5. Texto o datos para "Sobre mí" (habilidades ya dadas el 2026-10-25).
 6. Canales de contacto (email, WhatsApp, LinkedIn, GitHub) y si quiere formulario.
-7. Foto (opcional).
+7. Foto (opcional; por ahora no, 2026-10-25).
 8. Si está disponible para proyectos (solo entonces se muestra un indicador de disponibilidad).
 
 Todo este contenido lo aporta el usuario; no se toma nada del sitio de referencia. Lo que falte no bloquea las etapas: se usan los marcadores de §3 hasta tenerlo.
@@ -193,7 +193,7 @@ Todo este contenido lo aporta el usuario; no se toma nada del sitio de referenci
 1. **Base:** proyecto Next.js, tokens de color y tipografía, layout, encabezado (con menú móvil) y pie.
 2. **Hero:** titular, propuesta y botones.
 3. **Proyectos:** componente de lámina, archivo de datos, capturas y la lámina de Plásticos Florida.
-4. **Servicios y Sobre mí.**
+4. **Sobre mí** (Servicios quitada en el checkpoint).
 5. **Contacto:** canales, copiar email, formulario y envío.
 6. **Pulido:** responsive en todos los tamaños, accesibilidad, SEO, imagen OG, 404, rendimiento.
 7. *(Opcional, futuro)* Casos de estudio por proyecto, versión en inglés.

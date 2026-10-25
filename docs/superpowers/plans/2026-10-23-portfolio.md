@@ -14,6 +14,8 @@
 
 **Revisión 2026-10-24 (checkpoint de la Etapa 2):** el usuario pidió una estética limpia (spec §5.3). Se borraron `GridLines`, `Dimension` y `SectionLabel`; las Tareas 3 y 4 quedan como registro de lo que se hizo y se revisó. De la Tarea 6 en adelante: sin retícula, cotas, rótulos numerados de sección, `FIG.` ni acentos en cursiva en los títulos (en Contacto se decide en la Etapa 5). Los títulos de sección son `RevealText as="h2"` simples.
 
+**Revisión 2026-10-25 (checkpoint de la Etapa 4):** se quitaron la sección Servicios y «Cómo trabajo» (`services.ts`, `Services.tsx` y su test, el enlace del menú y el id `servicios`); lo que ofrece va en el párrafo de Sobre mí. `SkillGroup.name` pasa a `'Desarrollo Frontend' | 'Desarrollo Backend' | 'Herramientas y DevOps'` con las habilidades que dio el usuario. `site.name` = `'Franco Cortez'`. La Tarea 7 queda como registro de lo que se hizo y se revisó.
+
 ## Global Constraints
 
 - Idioma: español rioplatense con voseo; `<html lang="es-AR">`.

@@ -45,7 +45,7 @@ describe('MobileMenu', () => {
 
   it('closes when a link is clicked', async () => {
     const user = await openMenu();
-    await user.click(screen.getByRole('link', { name: 'Servicios' }));
+    await user.click(screen.getByRole('link', { name: 'Sobre mí' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
