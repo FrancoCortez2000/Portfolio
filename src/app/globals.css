@@ -177,3 +177,34 @@ html.lenis {
     transform: translateY(-50%);
   }
 }
+
+/*
+ * Láminas de proyecto: con mouse, al pasar por la lámina (o al enfocar su enlace)
+ * la captura completa se recorre dentro del marco; al salir, vuelve arriba.
+ * El alto del marco lo fija su aspect-ratio, y 100cqh es ese alto.
+ */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .frame-viewport {
+    container-type: size;
+  }
+
+  .frame-shot {
+    transition: transform 0.8s var(--ease-plano);
+  }
+
+  .project-plate:is(:hover, :focus-within) .frame-shot {
+    transform: translateY(calc(-100% + 100cqh));
+    transition: transform var(--scroll-duration) linear;
+  }
+}
+
+/* Índice compacto: la miniatura solo aparece con mouse, al pasar por la fila. */
+.index-preview {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .index-row:hover .index-preview {
+    display: block;
+  }
+}
