@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { RegistrationMark } from '@/components/ui/RegistrationMark';
 import { navItems, site } from '@/content/site';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { MobileMenu } from './MobileMenu';
@@ -25,8 +24,7 @@ export function Header() {
       className="fixed inset-x-0 top-0 z-40 h-(--header-h) border-b border-transparent transition-colors duration-300 ease-plano data-[scrolled=true]:border-linea data-[scrolled=true]:bg-papel"
     >
       <div className="mx-auto flex h-full max-w-360 items-center justify-between gap-6 px-4 md:px-8">
-        <a href="#inicio" className="flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight">
-          <RegistrationMark />
+        <a href="#inicio" className="font-display text-lg font-semibold tracking-tight">
           {site.name}
         </a>
 

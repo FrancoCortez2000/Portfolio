@@ -3,11 +3,13 @@ import { RevealText } from '@/components/motion/RevealText';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Section } from '@/components/ui/Section';
 import { site } from '@/content/site';
+import { HeroBackground } from './HeroBackground';
 
 export function Hero() {
   return (
     <Section id="inicio" className="flex min-h-svh flex-col pt-(--header-h)">
-      <div className="mx-auto flex w-full max-w-360 flex-1 flex-col justify-center px-4 py-16 md:px-8 md:py-24">
+      <HeroBackground />
+      <div className="relative mx-auto flex w-full max-w-360 flex-1 flex-col justify-center px-4 py-16 md:px-8 md:py-24">
         {site.available === true && (
           <Reveal immediate>
             <p className="mb-8 flex items-center gap-2 text-sm font-medium">

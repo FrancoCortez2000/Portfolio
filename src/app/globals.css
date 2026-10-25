@@ -147,3 +147,63 @@ html.lenis {
     transform: translateY(110%);
   }
 }
+
+/*
+ * Fondo del hero: dos resplandores azules muy tenues que derivan despacio.
+ * La caída escalonada evita las bandas del degradado; el conjunto se desvanece
+ * antes del borde inferior. Solo se anima transform; con movimiento reducido, quietos.
+ */
+.hero-background {
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 85%);
+}
+
+.hero-glow {
+  position: absolute;
+  width: 75vmax;
+  height: 75vmax;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--glow) var(--strength), transparent),
+    color-mix(in oklab, var(--glow) calc(var(--strength) * 0.7), transparent) 30%,
+    color-mix(in oklab, var(--glow) calc(var(--strength) * 0.35), transparent) 60%,
+    color-mix(in oklab, var(--glow) calc(var(--strength) * 0.1), transparent) 85%,
+    transparent
+  );
+}
+
+.hero-glow-a {
+  --glow: var(--color-azul);
+  --strength: 14%;
+  top: -30vmax;
+  right: -22vmax;
+}
+
+.hero-glow-b {
+  --glow: var(--color-azul-claro);
+  --strength: 18%;
+  top: 0;
+  left: -32vmax;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-glow-a {
+    animation: glow-drift-a 26s ease-in-out infinite alternate;
+  }
+
+  .hero-glow-b {
+    animation: glow-drift-b 32s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes glow-drift-a {
+  to {
+    transform: translate(-14vmax, 12vmax) scale(1.15);
+  }
+}
+
+@keyframes glow-drift-b {
+  to {
+    transform: translate(16vmax, -6vmax) scale(0.9);
+  }
+}

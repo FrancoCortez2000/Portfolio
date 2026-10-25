@@ -1,5 +1,4 @@
 import { cacheLife } from 'next/cache';
-import { RegistrationMark } from '@/components/ui/RegistrationMark';
 import { navItems, site } from '@/content/site';
 
 // Con Cache Components, la fecha actual se resuelve en caché (en el build), no en cada render.
@@ -16,8 +15,7 @@ export async function Footer() {
     <footer className="bg-tinta text-papel">
       <div className="mx-auto grid max-w-360 gap-10 border-t border-papel/15 px-4 py-12 md:grid-cols-12 md:px-8">
         <div className="md:col-span-5">
-          <p className="flex items-center gap-2.5 font-display text-2xl font-semibold tracking-tight">
-            <RegistrationMark className="text-azul-claro" />
+          <p className="font-display text-2xl font-semibold tracking-tight">
             {site.name}
           </p>
           <p className="mt-2 font-mono text-xs tracking-[0.14em] text-papel/70 uppercase">{site.role}</p>

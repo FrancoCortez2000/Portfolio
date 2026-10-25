@@ -22,3 +22,14 @@ test('no availability badge while site.available is not true', async ({ page }) 
 
   await expect(page.getByText('Disponible para proyectos')).toHaveCount(0);
 });
+
+test('hero background drifts slowly and stays out of the way', async ({ page }) => {
+  await page.goto('/');
+  const glows = page.locator('#inicio [data-hero-glow]');
+
+  await expect(glows.first()).toBeAttached();
+  await expect(page.locator('#inicio [aria-hidden="true"]:has([data-hero-glow])')).toHaveCount(1);
+  for (const glow of await glows.all()) {
+    await expect(glow).not.toHaveCSS('animation-name', 'none');
+  }
+});
