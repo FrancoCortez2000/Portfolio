@@ -10,7 +10,9 @@
 
 **Spec:** `docs/superpowers/specs/2026-10-23-portfolio-design.md`
 
-**Alcance:** etapas 1–6 del §9 del spec. El modo plano (etapa 7) y los casos de estudio o la versión en inglés (etapa 8) van en planes posteriores. Cada etapa termina con un **checkpoint**: se le muestra al usuario (capturas de escritorio 1440 px y móvil 390 px) y se espera su visto bueno. Sus ajustes pueden modificar las tareas siguientes.
+**Alcance:** etapas 1–6 del §9 del spec. Los casos de estudio y la versión en inglés van en planes posteriores; el modo plano se descartó. Cada etapa termina con un **checkpoint**: se le muestra al usuario (capturas de escritorio 1440 px y móvil 390 px) y se espera su visto bueno. Sus ajustes pueden modificar las tareas siguientes.
+
+**Revisión 2026-10-24 (checkpoint de la Etapa 2):** el usuario pidió una estética limpia (spec §5.3). Se borraron `GridLines`, `Dimension` y `SectionLabel`; las Tareas 3 y 4 quedan como registro de lo que se hizo y se revisó. De la Tarea 6 en adelante: sin retícula, cotas, rótulos numerados de sección, `FIG.` ni acentos en cursiva en los títulos (en Contacto se decide en la Etapa 5). Los títulos de sección son `RevealText as="h2"` simples.
 
 ## Global Constraints
 
@@ -503,7 +505,7 @@ it('ignores plain strings, numbers, booleans and null', ...);
 - Modify: `src/app/page.tsx`, `src/app/globals.css`
 
 **Interfaces:**
-- Consumes: `Project`, `projects`, `getFeaturedProjects`, `getIndexProjects`, `formatSector` (Task 5); `Section`, `SectionLabel`, `RevealText`, `Reveal`, `GridLines` (Tasks 2–3).
+- Consumes: `Project`, `projects`, `getFeaturedProjects`, `getIndexProjects`, `formatSector` (Task 5); `Section`, `RevealText`, `Reveal` (Tasks 2–3).
 - Produces:
 
 ```ts
@@ -511,20 +513,19 @@ export function ExternalLink(props: { href: string; className?: string; children
 // --scroll-duration = clamp(3s, (alto/ancho) * 1.6s, 12s)
 export function BrowserFrame(props: { image: StaticImageData; alt: string; domain: string; sizes: string }): JSX.Element;
 export function PhoneFrame(props: { image: StaticImageData; alt: string; sizes: string }): JSX.Element;
-export function ProjectPlate(props: { project: Project; index: number; reverse: boolean }): JSX.Element;  // <article>, index base 1
-export function ProjectIndex(props: { projects: Project[]; startIndex: number }): JSX.Element | null;
+export function ProjectPlate(props: { project: Project; reverse: boolean }): JSX.Element;  // <article>
+export function ProjectIndex(props: { projects: Project[] }): JSX.Element | null;
 export function Projects(props?: { data?: Project[] }): JSX.Element;  // data por defecto: projects
 ```
 
 Lámina, según spec §6.2:
-- **Rótulo:** `<span aria-hidden>01 /</span>` más `h3` con el nombre (en mayúsculas por CSS) y `FIG. 01`.
+- **Título:** `h3` con el nombre del proyecto, sin numeración ni rótulos.
 - **Imagen:** `BrowserFrame` (o `PhoneFrame` si `device === 'phone'`), con `PhoneFrame` superpuesto en una esquina.
 - **Texto y ficha:** resumen; `<dl>` con Rubro (`formatSector`), Rol, Año y Stack (unido con ` · `).
 - **Enlace:** "Ver sitio ↗" con `ExternalLink`.
 - **Grilla:** 12 columnas en escritorio, con la imagen en 1–8 y la ficha en 9–12. Con `reverse` se invierte. En móvil se apila.
-- `GridLines faint` como textura de la sección.
 
-Título provisorio de la sección: rótulo `01 — Proyectos` y `h2` "Trabajos *seleccionados*".
+Título provisorio de la sección: `h2` "Proyectos".
 
 - [ ] **Step 1: Escribir los tests que fallan.**
 
@@ -546,7 +547,7 @@ it('uses descriptive alt texts', ...);                   // 'Captura de escritor
 it('uses only the phone frame for device="phone"', ...); // sin alt de escritorio
 // ProjectIndex.test.tsx
 it('renders nothing without projects', ...);             // container vacío
-it('renders a row per project starting at startIndex', ...); // listitems; primer número '03'
+it('renders a row per project', ...);                       // un listitem por proyecto, con su nombre
 it('rows without url have no link', ...);
 ```
 
@@ -600,7 +601,7 @@ test('screenshots are served through next/image', ...);              // img src 
 - Modify: `src/app/page.tsx`; `src/content/content.check.test.ts` (sumar `services`, `processSteps` y `about`)
 
 **Interfaces:**
-- Consumes: `Section`, `SectionLabel`, `RevealText`, `Reveal`, `GridLines`, `site`.
+- Consumes: `Section`, `RevealText`, `Reveal`, `site`.
 - Produces:
 
 ```ts
@@ -620,10 +621,10 @@ export function Services(props?: { items?: Service[]; steps?: ProcessStep[] }): 
 export function About(props?: { data?: typeof about; name?: string }): JSX.Element;
 ```
 
-Títulos provisorios: `02 — Servicios` con `h2` "Qué puedo hacer *por tu proyecto*", y `03 — Sobre mí` con `h2` "Detrás de *cada sitio*".
+Títulos provisorios: `h2` "Servicios" y `h2` "Sobre mí".
 
-- **Servicios:** cada uno con un número `02.1`, `02.2`… (aria-hidden), `h3` y descripción.
-- **"Cómo trabajo":** `<ol>`, horizontal con cotas entre pasos desde `md` y vertical en móvil.
+- **Servicios:** cada uno con `h3` y descripción, sin numeración.
+- **"Cómo trabajo":** `<ol>` con el número de cada paso (es una secuencia), horizontal desde `md` y vertical en móvil.
 - **Sobre mí:**
   - Párrafos de `bio` y foto opcional en duotono (`grayscale` más una capa tinta/papel con `mix-blend-mode`).
   - Habilidades en grupos (`h3` y lista en mono), sin barras, niveles ni cifras.
@@ -632,7 +633,6 @@ Títulos provisorios: `02 — Servicios` con `h2` "Qué puedo hacer *por tu proy
 
 ```tsx
 // Services.test.tsx
-it('numbers services as 02.1, 02.2, 02.3', ...);
 it('renders services as level-3 headings', ...);
 it('renders process steps as an ordered list in order', ...);  // listitems: Charla inicial, Diseño, Desarrollo, Lanzamiento
 // About.test.tsx
@@ -789,7 +789,7 @@ it('includes the hidden honeypot field', ...);                // input name="emp
 - Modify: `src/app/layout.tsx`
 
 **Interfaces:**
-- Consumes: `getSiteUrl` (Task 1); `site` (Task 2); `GridLines`, `SectionLabel`, `ButtonLink`.
+- Consumes: `getSiteUrl` (Task 1); `site` (Task 2); `ButtonLink`.
 - Produces:
 
 ```ts
@@ -805,12 +805,10 @@ export default function robots(): MetadataRoute.Robots;    // { rules: { userAge
   - `twitter`: `{ card: 'summary_large_image' }`; `alternates.canonical`: `'/'`.
   - `<script type="application/ld+json">` con `personJsonLd`.
 - **Imagen OG** (1200×630, `next/og`):
-  - Fondo papel con líneas de retícula y rótulo mono "DISEÑO Y DESARROLLO WEB".
-  - `site.name` grande y "hechos a medida." con "a medida." en azul.
+  - Fondo papel, limpio: `site.name` grande y debajo "Diseño y desarrollo de sitios web y aplicaciones." en tinta suave.
   - Fuente: copiar `bricolage-grotesque-latin-700-normal.woff` desde `@fontsource/bricolage-grotesque@5.3.0` (instalarla como dev, copiar el archivo y desinstalarla) y leerla con `readFile(join(process.cwd(), 'src/assets/fonts/…'))`.
 - **404:**
-  - `SectionLabel index="404"` con "Plano sin construir" y `h1` "Esta página todavía no existe.".
-  - Cajas con borde punteado y `GridLines`; `ButtonLink` "Volver al inicio" hacia `/`.
+  - `h1` "Esta página no existe." y `ButtonLink` "Volver al inicio" hacia `/`. Nada más.
 
 - [ ] **Step 1: Escribir los tests que fallan.**
   - `json-ld.test.ts`: con `linkedin: null` y `github: 'https://github.com/x'`, `sameAs` vale `['https://github.com/x']` y `@type` vale `'Person'`.
