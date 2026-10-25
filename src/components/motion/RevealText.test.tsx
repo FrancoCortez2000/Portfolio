@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { createRef } from 'react';
 import { describe, expect, it } from 'vitest';
 import { triggerIntersection } from '@/test/observers';
 import { RevealText } from './RevealText';
@@ -25,6 +26,27 @@ describe('RevealText', () => {
 
     triggerIntersection(heading, true);
 
+    expect(heading).toHaveAttribute('data-visible', 'true');
+  });
+});
+
+describe('RevealText immediate', () => {
+  it('ya está visible desde el primer render, sin esperar a entrar en pantalla', () => {
+    render(<RevealText as="h1" immediate lines={['Sitios y apps']} />);
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveAttribute('data-visible', 'true');
+  });
+});
+
+describe('RevealText ref', () => {
+  it('entrega el título a una ref externa y sigue revelándose', () => {
+    const ref = createRef<HTMLHeadingElement>();
+    render(<RevealText as="h1" ref={ref} lines={['Sitios y apps']} />);
+    const heading = screen.getByRole('heading', { level: 1 });
+
+    expect(ref.current).toBe(heading);
+
+    triggerIntersection(heading, true);
     expect(heading).toHaveAttribute('data-visible', 'true');
   });
 });

@@ -23,3 +23,11 @@ describe('Reveal', () => {
     expect(screen.getByText('Con retraso').style.getPropertyValue('--delay')).toBe('200ms');
   });
 });
+
+describe('Reveal immediate', () => {
+  it('ya está visible desde el primer render, sin esperar a entrar en pantalla', () => {
+    render(<Reveal immediate>Arriba de todo</Reveal>);
+
+    expect(screen.getByText('Arriba de todo')).toHaveAttribute('data-visible', 'true');
+  });
+});

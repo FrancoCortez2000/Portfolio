@@ -122,11 +122,64 @@ html.lenis {
     transform: none;
   }
 
+  /*
+   * Entrada al cargar (data-immediate): animación CSS desde el primer pintado,
+   * sin esperar a la hidratación. El estado final es el visible de siempre.
+   */
+  html.js [data-reveal="fade"][data-immediate] {
+    animation: reveal-fade 0.8s var(--ease-plano) var(--delay, 0ms) both;
+  }
+
+  html.js [data-reveal="lines"][data-immediate] .reveal-line-inner {
+    animation: reveal-line 0.9s var(--ease-plano) calc(var(--i) * 90ms + 150ms) both;
+  }
+
   /* Retícula que se traza de arriba hacia abajo, columna por columna. */
   .grid-line[data-draw] {
     transform-origin: top;
     animation: draw 1.2s var(--ease-plano) both;
     animation-delay: calc(var(--i) * 60ms);
+  }
+
+  /* Trazos horizontales; el punto de partida lo da la utilidad origin-*. */
+  .draw-x {
+    animation: draw-x 0.9s var(--ease-plano) var(--delay, 0ms) both;
+  }
+
+  /* Trazos verticales, de arriba hacia abajo. */
+  .draw-y {
+    transform-origin: top;
+    animation: draw 0.9s var(--ease-plano) var(--delay, 0ms) both;
+  }
+
+  /* Textos de las cotas: aparecen cuando el trazo ya está. */
+  .fade-in {
+    animation: fade-in 0.6s var(--ease-plano) var(--delay, 0ms) both;
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes reveal-line {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
   }
 }
 

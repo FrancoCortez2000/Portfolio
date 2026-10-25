@@ -2,7 +2,12 @@
 
 import { type RefObject, useEffect, useRef, useState } from 'react';
 
-type Options = { rootMargin?: string; once?: boolean };
+type Options<T> = {
+  rootMargin?: string;
+  once?: boolean;
+  /** Ref propia del componente, si ya tiene una; si no, el hook crea la suya. */
+  ref?: RefObject<T | null>;
+};
 
 /**
  * Indica si el elemento entró en pantalla. Con `once` (por defecto) no vuelve a false.
@@ -12,8 +17,10 @@ type Options = { rootMargin?: string; once?: boolean };
 export function useInView<T extends Element>({
   rootMargin = '0px 0px -10% 0px',
   once = true,
-}: Options = {}): [RefObject<T | null>, boolean] {
-  const ref = useRef<T>(null);
+  ref: externalRef,
+}: Options<T> = {}): [RefObject<T | null>, boolean] {
+  const ownRef = useRef<T>(null);
+  const ref = externalRef ?? ownRef;
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
@@ -33,7 +40,7 @@ export function useInView<T extends Element>({
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [rootMargin, once]);
+  }, [ref, rootMargin, once]);
 
   return [ref, inView];
 }

@@ -1,9 +1,9 @@
+import { Hero } from '@/components/sections/Hero';
 import { Section } from '@/components/ui/Section';
 import type { SectionId } from '@/content/site';
 
 // Secciones provisorias: cada tarea del plan reemplaza una por su versión real.
 const shells: Array<{ id: SectionId; title: string }> = [
-  { id: 'inicio', title: 'Inicio' },
   { id: 'proyectos', title: 'Proyectos' },
   { id: 'servicios', title: 'Servicios' },
   { id: 'sobre-mi', title: 'Sobre mí' },
@@ -13,6 +13,7 @@ const shells: Array<{ id: SectionId; title: string }> = [
 export default function Home() {
   return (
     <>
+      <Hero />
       {shells.map((shell) => (
         <Section
           key={shell.id}
