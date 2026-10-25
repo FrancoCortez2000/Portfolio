@@ -76,3 +76,62 @@
     transform: translateY(-0.75rem);
   }
 }
+
+/* Con Lenis activo, el scroll suave lo hace Lenis: el nativo competiría con él. */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+/* Títulos que entran por líneas: cada línea es un bloque propio. */
+.reveal-line,
+.reveal-line-inner {
+  display: block;
+}
+
+/*
+ * Entradas al hacer scroll. Solo ocultan contenido si hay JavaScript (html.js)
+ * y el usuario no pidió movimiento reducido; sin eso, todo se ve de entrada.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal="fade"] {
+    transition:
+      opacity 0.8s var(--ease-plano),
+      transform 0.8s var(--ease-plano);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  html.js [data-reveal="fade"]:not([data-visible="true"]) {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+
+  /* Máscara por línea; el margen extra evita cortar descendentes y la cursiva. */
+  html.js [data-reveal="lines"] .reveal-line {
+    overflow-y: clip;
+    padding-block: 0.1em;
+    margin-block: -0.1em;
+  }
+
+  html.js [data-reveal="lines"] .reveal-line-inner {
+    transform: translateY(110%);
+    transition: transform 0.8s var(--ease-plano);
+    transition-delay: calc(var(--i) * 80ms);
+  }
+
+  html.js [data-reveal="lines"][data-visible="true"] .reveal-line-inner {
+    transform: none;
+  }
+
+  /* Retícula que se traza de arriba hacia abajo, columna por columna. */
+  .grid-line[data-draw] {
+    transform-origin: top;
+    animation: draw 1.2s var(--ease-plano) both;
+    animation-delay: calc(var(--i) * 60ms);
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleY(0);
+  }
+}
