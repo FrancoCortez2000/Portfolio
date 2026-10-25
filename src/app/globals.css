@@ -149,61 +149,31 @@ html.lenis {
 }
 
 /*
- * Fondo del hero: dos resplandores azules muy tenues que derivan despacio.
- * La caída escalonada evita las bandas del degradado; el conjunto se desvanece
- * antes del borde inferior. Solo se anima transform; con movimiento reducido, quietos.
+ * Fondo del hero: código del sitio que sube despacio, como en un editor.
+ * Empieza debajo del encabezado, se desvanece hacia abajo y, en escritorio,
+ * también hacia la izquierda, donde está el texto. Solo se anima transform;
+ * con movimiento reducido queda quieto.
  */
-.hero-background {
-  mask-image: linear-gradient(to bottom, #000 45%, transparent 85%);
+.hero-code {
+  --fade-y: linear-gradient(to bottom, transparent 4rem, #000 12rem, #000 70%, transparent);
+  mask-image: var(--fade-y), linear-gradient(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.3));
+  mask-composite: intersect;
 }
 
-.hero-glow {
-  position: absolute;
-  width: 75vmax;
-  height: 75vmax;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--glow) var(--strength), transparent),
-    color-mix(in oklab, var(--glow) calc(var(--strength) * 0.7), transparent) 30%,
-    color-mix(in oklab, var(--glow) calc(var(--strength) * 0.35), transparent) 60%,
-    color-mix(in oklab, var(--glow) calc(var(--strength) * 0.1), transparent) 85%,
-    transparent
-  );
-}
-
-.hero-glow-a {
-  --glow: var(--color-azul);
-  --strength: 14%;
-  top: -30vmax;
-  right: -22vmax;
-}
-
-.hero-glow-b {
-  --glow: var(--color-azul-claro);
-  --strength: 18%;
-  top: 0;
-  left: -32vmax;
+@media (width >= 48rem) {
+  .hero-code {
+    mask-image: var(--fade-y), linear-gradient(to right, transparent, #000 35%);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-glow-a {
-    animation: glow-drift-a 26s ease-in-out infinite alternate;
-  }
-
-  .hero-glow-b {
-    animation: glow-drift-b 32s ease-in-out infinite alternate;
+  .hero-code-scroll {
+    animation: code-scroll var(--duration, 80s) linear infinite;
   }
 }
 
-@keyframes glow-drift-a {
+@keyframes code-scroll {
   to {
-    transform: translate(-14vmax, 12vmax) scale(1.15);
-  }
-}
-
-@keyframes glow-drift-b {
-  to {
-    transform: translate(16vmax, -6vmax) scale(0.9);
+    transform: translateY(-50%);
   }
 }

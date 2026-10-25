@@ -83,7 +83,7 @@ Escala orientativa: titular del hero `clamp(2.5rem, 6.5vw, 6rem)`; títulos de s
 
 - Cada elemento tiene que aportar información. Sin ornamentos: no hay retícula de fondo, cotas, rótulos numerados de sección (`01 — …`), anotaciones tipo `FIG. 01` ni indicadores de scroll. Todo eso se probó en la etapa 2 y el usuario lo descartó.
 - La identidad sale de la tipografía, el espacio en blanco, la paleta y la calidad de las capturas.
-- **Fondo del hero:** para que no quede plano, dos resplandores azules muy tenues que derivan despacio (pedido del usuario el 2026-10-24). El nombre en el encabezado y el pie va solo, sin marca al lado.
+- **Fondo del hero:** código real del propio sitio, en mono y muy tenue, con resaltado de sintaxis suave, que sube despacio como en un editor. En escritorio ocupa la mitad derecha y se desvanece hacia el texto; en pantallas angostas queda detrás de todo, más tenue. Lo eligió el usuario el 2026-10-24, después de descartar unos resplandores azules por imperceptibles. El nombre en el encabezado y el pie va solo, sin marca al lado.
 - **Proyectos:** capturas grandes con una ficha breve (ver §6.2).
 - **Hero:** titular «Diseño y desarrollo / sitios web y aplicaciones.» (elegido por el usuario en la etapa 2), frase «Pensados para cada proyecto y para las personas que los van a usar.» (provisoria, a confirmar), botones «Ver proyectos» y «Contacto».
 
@@ -92,7 +92,7 @@ Escala orientativa: titular del hero `clamp(2.5rem, 6.5vw, 6rem)`; títulos de s
 Sutil y preciso. Solo `transform` y `opacity`.
 - Titulares: aparición línea por línea con máscara (desplazamiento vertical desde 100 %), ~0,8 s, curva `cubic-bezier(.22,1,.36,1)`, escalonado ~0,08 s.
 - Bloques de contenido: aparición suave al entrar en pantalla, una sola vez.
-- Fondo del hero: deriva lenta y continua de los resplandores (ciclos de ~30 s, solo `transform`).
+- Fondo del hero: el código sube en bucle continuo (columnas de 70 y 90 s, solo `transform`).
 - Scroll suave con Lenis; los clics del menú llevan con desplazamiento suave a la sección.
 - Captura de proyecto: en hover (solo dispositivos con puntero fino), la captura de página completa se desplaza dentro del marco del navegador; al salir, vuelve.
 - Con `prefers-reduced-motion: reduce`: sin Lenis, sin desplazamientos; todo aparece directamente.

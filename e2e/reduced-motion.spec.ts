@@ -15,10 +15,10 @@ test('reduced motion shows everything at once and skips Lenis', async ({ page })
   await expect(page.locator('html')).not.toHaveClass(/\blenis\b/);
 });
 
-test('reduced motion keeps the hero background still', async ({ page }) => {
+test('reduced motion keeps the hero code still', async ({ page }) => {
   await page.goto('/');
-  const glows = page.locator('#inicio [data-hero-glow]');
+  const columns = page.locator('#inicio [data-hero-code]');
 
-  await expect(glows.first()).toBeAttached();
-  for (const glow of await glows.all()) await expect(glow).toHaveCSS('animation-name', 'none');
+  await expect(columns.first()).toBeAttached();
+  for (const column of await columns.all()) await expect(column).toHaveCSS('animation-name', 'none');
 });
