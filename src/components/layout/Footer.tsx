@@ -12,7 +12,7 @@ export async function Footer() {
   const year = await currentYear();
 
   return (
-    <footer className="bg-tinta text-papel">
+    <footer className="bg-tinta text-papel [&_:focus-visible]:outline-azul-claro">
       <div className="mx-auto grid max-w-360 gap-10 border-t border-papel/15 px-4 py-12 md:grid-cols-12 md:px-8">
         <div className="md:col-span-5">
           <p className="font-display text-2xl font-semibold tracking-tight">

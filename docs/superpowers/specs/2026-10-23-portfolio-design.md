@@ -74,7 +74,7 @@ En secciones invertidas: fondo `--tinta`, texto `--papel`, acento azul aclarado 
 ### 5.2 Tipografía (todas en Google Fonts, cargadas con `next/font`)
 
 - **Display:** Bricolage Grotesque — titulares grandes, interlineado apretado (~0,95), tracking ligeramente negativo.
-- **Acento:** Fraunces itálica — uso puntual; el hero ya no la usa. Si se usa en Contacto se decide en la etapa 5.
+- **Acento:** Fraunces itálica — solo en «Hablemos.» del título de Contacto (decidido en la etapa 5; el hero no la usa).
 - **Texto:** Instrument Sans — cuerpo ~17 px, interlineado 1,6.
 - **Mono:** JetBrains Mono — 12 px, mayúsculas, tracking amplio. Solo para la navegación del encabezado y las fichas técnicas de los proyectos.
 
@@ -157,7 +157,7 @@ El usuario decidió que lo que ofrece entra en el párrafo de Sobre mí y que «
 - Habilidades en tres grupos, con los nombres y el contenido que dio el usuario: Desarrollo Frontend (React, Next.js, Vue.js, HTML, CSS, Tailwind CSS, Framer Motion), Desarrollo Backend (TypeScript, JavaScript, Node.js, Python, PHP, Laravel, PostgreSQL, MySQL, Supabase) y Herramientas y DevOps (Docker, Git, CI/CD (GitHub Actions), Linux/Bash, n8n, Vercel). Listas en mono, sin íconos, barras de porcentaje, niveles ni cifras.
 
 ### 6.5 Contacto
-- Sección invertida (fondo tinta). Titular grande: "¿Tenés un proyecto? *Hablemos.*"
+- Sección invertida (fondo tinta), sin rótulo numerado. Titular grande: "¿Tenés un proyecto? *Hablemos.*" («Hablemos.» en Fraunces itálica).
 - Email con botón "Copiar" (confirma con un aviso breve y accesible) y enlace `mailto:`.
 - WhatsApp, LinkedIn y GitHub según lo que dé el usuario.
 - Formulario corto: nombre, email, tipo de proyecto (sitio web / app / otro), mensaje. Validación en el cliente y en el servidor, estados de envío, éxito y error claros, campo trampa anti-spam.
