@@ -7,12 +7,14 @@ const display = Bricolage_Grotesque({
   axes: ['opsz'],
 });
 
+// Acento puntual, sin uso arriba de todo: no se precarga.
 const serif = Fraunces({
   subsets: ['latin'],
   style: ['italic'],
   variable: '--font-fraunces',
   display: 'swap',
   axes: ['SOFT', 'opsz'],
+  preload: false,
 });
 
 const sans = Instrument_Sans({

@@ -4,8 +4,9 @@ test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
 test('reduced motion shows everything at once and skips Lenis', async ({ page }) => {
   await page.goto('/');
-  // La cota se llena en el cliente: si ya tiene texto, los efectos ya corrieron.
-  await expect(page.getByTestId('dimension-width')).toHaveText(/PX/);
+  // El encabezado reacciona al scroll solo después de hidratar: así sabemos que los efectos ya corrieron.
+  await page.evaluate(() => window.scrollTo(0, 400));
+  await expect(page.locator('header')).toHaveAttribute('data-scrolled', 'true');
 
   for (const el of await page.locator('[data-reveal]').all()) await expect(el).toHaveCSS('opacity', '1');
   for (const line of await page.locator('.reveal-line-inner').all()) {
