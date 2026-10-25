@@ -15,6 +15,8 @@ export const site: {
   role: string;
   description: string;
   email: string;
+  /** Ciudad y país; null: no se muestra. */
+  location: string | null;
   /** Dígitos en formato internacional, sin "+". */
   whatsapp: string | null;
   linkedin: string | null;
@@ -26,6 +28,7 @@ export const site: {
   role: 'Diseño y desarrollo web',
   description: 'Franco Cortez — diseño y desarrollo de sitios web y aplicaciones a medida.',
   email: '[tu@email.com]',
+  location: '[Tu ciudad, país]',
   whatsapp: null,
   linkedin: null,
   github: null,

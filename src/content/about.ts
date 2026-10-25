@@ -1,5 +1,6 @@
 /*
- * "Sobre mí". Los valores entre corchetes son marcadores que completa el usuario.
+ * "Sobre mí". La bio la redactó el constructor a pedido del usuario, solo con datos
+ * conocidos: su rol en los proyectos, su stack y el foco en web y apps.
  * Las habilidades son las que indicó el usuario.
  */
 import type { StaticImageData } from 'next/image';
@@ -10,7 +11,10 @@ export interface SkillGroup {
 }
 
 export const about: { bio: string[]; photo: StaticImageData | null; skills: SkillGroup[] } = {
-  bio: ['[Párrafo breve sobre vos: quién sos, qué hacés, qué servicios ofrecés y cómo trabajás]'],
+  bio: [
+    'Soy Franco Cortez, desarrollador web. Diseño y desarrollo sitios y aplicaciones de principio a fin: desde la idea y el diseño de cada pantalla hasta el código y la puesta en línea.',
+    'Hago sitios para empresas y comercios, y aplicaciones web a medida. Trabajo con React, Next.js y Tailwind CSS en el frontend, y con Node.js, Laravel o Supabase del lado del servidor. Me importa que cada proyecto cargue rápido, se vea bien en cualquier pantalla y sea fácil de usar.',
+  ],
   photo: null,
   skills: [
     {

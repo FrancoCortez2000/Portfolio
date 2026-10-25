@@ -16,6 +16,8 @@
 
 **Revisión 2026-10-25 (checkpoint de la Etapa 4):** se quitaron la sección Servicios y «Cómo trabajo» (`services.ts`, `Services.tsx` y su test, el enlace del menú y el id `servicios`); lo que ofrece va en el párrafo de Sobre mí. `SkillGroup.name` pasa a `'Desarrollo Frontend' | 'Desarrollo Backend' | 'Herramientas y DevOps'` con las habilidades que dio el usuario. `site.name` = `'Franco Cortez'`. La Tarea 7 queda como registro de lo que se hizo y se revisó.
 
+**Revisión 2026-10-25 (checkpoint de la Etapa 5):** Contacto se rehízo con la estructura de una captura del usuario (spec §6.5), sin formulario. Se borraron `ContactForm`, `contact-schema`, `send-contact-email`, `/api/contact` y sus tests, las dependencias `zod` y `resend`, las variables de Resend de `.env.example` y la fuente Fraunces (quedan tres fuentes). `site` suma `location: string | null`. `CopyButton` pasa a `{ value, className? }` con nombre accesible fijo «Copiar email». Las Tareas 8 y 9 quedan como registro de lo que se hizo y se revisó.
+
 ## Global Constraints
 
 - Idioma: español rioplatense con voseo; `<html lang="es-AR">`.

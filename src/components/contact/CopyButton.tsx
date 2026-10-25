@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-type Props = { value: string; label?: string };
+type Notice = '' | 'Email copiado' | 'No se pudo copiar';
 
-export function CopyButton({ value, label = 'Copiar email' }: Props) {
-  const [notice, setNotice] = useState('');
+export function CopyButton({ value, className }: { value: string; className?: string }) {
+  const [notice, setNotice] = useState<Notice>('');
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -23,17 +23,17 @@ export function CopyButton({ value, label = 'Copiar email' }: Props) {
   }
 
   return (
-    <span className="inline-flex flex-wrap items-center gap-x-4 gap-y-2">
-      <button
-        type="button"
-        onClick={copy}
-        className="border border-papel/60 px-4 py-2 text-sm font-medium transition-colors duration-300 ease-plano hover:border-azul-claro hover:text-azul-claro"
-      >
-        {label}
+    <>
+      <button type="button" onClick={copy} className={className}>
+        {/* El texto visible cambia; el nombre accesible queda fijo y el aviso lo da la región de estado. */}
+        <span aria-hidden="true">
+          {notice === 'Email copiado' ? 'Copiado' : notice === 'No se pudo copiar' ? 'No se pudo' : 'Copiar'}
+        </span>
+        <span className="sr-only">Copiar email</span>
       </button>
-      <span role="status" className="text-sm text-papel/70">
+      <span role="status" className="sr-only">
         {notice}
       </span>
-    </span>
+    </>
   );
 }

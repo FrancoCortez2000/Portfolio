@@ -4,6 +4,7 @@ Fecha: 2026-10-23
 Estado: aprobado por el usuario el 2026-10-23 como base para empezar; se irá refinando etapa por etapa. Contenido personal pendiente.
 Revisión 2026-10-24 (checkpoint de la etapa 2): el usuario pidió una estética **limpia** ("a veces menos es más"). Se quitan la retícula de fondo, las cotas con medidas, las anotaciones técnicas decorativas y el modo plano; cambia el titular del hero (§5.3).
 Revisión 2026-10-25 (checkpoint de la etapa 4): el usuario firma como **Franco Cortez**. Se quitan la sección Servicios y «Cómo trabajo»: lo que ofrece se cuenta en el párrafo de Sobre mí (§6.3). Las habilidades son las que indicó el usuario, en tres grupos (§6.4). Sin foto por ahora.
+Revisión 2026-10-25 (checkpoint de la etapa 5): Contacto se rehace siguiendo la estructura de una captura del usuario, sin formulario (§6.5); se quitan la API de envío, Resend y la fuente Fraunces. La bio de Sobre mí la redacta el constructor a pedido del usuario.
 
 ## 1. Intención
 
@@ -52,7 +53,7 @@ Decidido: **one page** con navegación por anclas. Razones: el recorrido de un c
 | 01 | `#proyectos` | Proyectos | Láminas grandes numeradas; Plásticos Florida primero. |
 | — | — | ~~Servicios~~ | Quitada el 2026-10-25: lo que ofrece va en Sobre mí. |
 | 02 | `#sobre-mi` | Sobre mí | Párrafo breve (incluye lo que ofrece), foto opcional, habilidades agrupadas. |
-| 03 | `#contacto` | Contacto | Sección invertida (fondo tinta), canales y formulario corto. |
+| 03 | `#contacto` | Contacto | Título centrado, tarjetas de email y ubicación, redes y tarjeta azul con «Enviame un email». Sin formulario. |
 | — | — | Pie | Nombre, enlaces, "volver arriba", año. |
 
 Además: página 404 con la misma identidad (mensaje breve y botón para volver).
@@ -74,7 +75,7 @@ En secciones invertidas: fondo `--tinta`, texto `--papel`, acento azul aclarado 
 ### 5.2 Tipografía (todas en Google Fonts, cargadas con `next/font`)
 
 - **Display:** Bricolage Grotesque — titulares grandes, interlineado apretado (~0,95), tracking ligeramente negativo.
-- **Acento:** Fraunces itálica — solo en «Hablemos.» del título de Contacto (decidido en la etapa 5; el hero no la usa).
+- ~~**Acento:** Fraunces itálica~~ — quitada el 2026-10-25: el Contacto nuevo no la usa y ninguna otra sección la usaba.
 - **Texto:** Instrument Sans — cuerpo ~17 px, interlineado 1,6.
 - **Mono:** JetBrains Mono — 12 px, mayúsculas, tracking amplio. Solo para la navegación del encabezado y las fichas técnicas de los proyectos.
 
@@ -156,12 +157,13 @@ El usuario decidió que lo que ofrece entra en el párrafo de Sobre mí y que «
 - Foto opcional, tratada en duotono tinta/papel para integrarse a la paleta.
 - Habilidades en tres grupos, con los nombres y el contenido que dio el usuario: Desarrollo Frontend (React, Next.js, Vue.js, HTML, CSS, Tailwind CSS, Framer Motion), Desarrollo Backend (TypeScript, JavaScript, Node.js, Python, PHP, Laravel, PostgreSQL, MySQL, Supabase) y Herramientas y DevOps (Docker, Git, CI/CD (GitHub Actions), Linux/Bash, n8n, Vercel). Listas en mono, sin íconos, barras de porcentaje, niveles ni cifras.
 
-### 6.5 Contacto
-- Sección invertida (fondo tinta), sin rótulo numerado. Titular grande: "¿Tenés un proyecto? *Hablemos.*" («Hablemos.» en Fraunces itálica).
-- Email con botón "Copiar" (confirma con un aviso breve y accesible) y enlace `mailto:`.
-- WhatsApp, LinkedIn y GitHub según lo que dé el usuario.
-- Formulario corto: nombre, email, tipo de proyecto (sitio web / app / otro), mensaje. Validación en el cliente y en el servidor, estados de envío, éxito y error claros, campo trampa anti-spam.
-- Envío del formulario: Route Handler de Next.js que manda el mensaje por email con Resend (decisión del constructor; ver §8). Sin dominio verificado, Resend solo puede enviar desde `onboarding@resend.dev` al email del dueño de la cuenta, que alcanza para recibir las consultas. Con dominio propio se verifica y se envía desde una dirección del dominio.
+### 6.5 Contacto (rehecha el 2026-10-25 con la referencia del usuario)
+El usuario pidió que siga la estructura de una captura de referencia. Se toma la disposición, no los textos ni los datos.
+- Fondo papel. Arriba, centrados, el título «Hablemos» y una frase breve.
+- Columna izquierda: subtítulo «Escribime» y un párrafo corto; tarjetas con ícono para Email (enlace `mailto:` y botón «Copiar» con aviso accesible) y Ubicación (solo si hay dato); debajo, «Redes» con íconos de GitHub, LinkedIn y WhatsApp, cada uno solo si el usuario lo da.
+- Columna derecha: tarjeta azul con un llamado («¿Arrancamos tu proyecto?»), una línea y el botón «Enviame un email» (`mailto:`). Si `available === true`, debajo va «Disponible para nuevos proyectos».
+- Esquinas rectas como el resto del sitio; sin los círculos decorativos ni la barra bajo el título de la referencia (criterio limpio, §5.3).
+- **Sin formulario:** la referencia no lo tiene. Se quitaron el formulario, la API de envío y Resend (están en el historial de git si se quieren recuperar).
 
 ### 6.6 Modo plano — descartado (2026-10-24)
 Contradice el criterio limpio de §5.3.
@@ -170,7 +172,7 @@ Contradice el criterio limpio de §5.3.
 
 - Next.js (App Router) + TypeScript + Tailwind CSS v4. Mismo stack que Plásticos Florida, para que el usuario pueda mantenerlo.
 - Animaciones con CSS (transiciones y keyframes) más un `IntersectionObserver` propio para las apariciones; Lenis para scroll suave. Se descartó Motion: el sitio pesa menos y el contenido se ve aunque el JavaScript falle o tarde (las apariciones solo ocultan contenido cuando hay JS).
-- `next/font` para las cuatro fuentes; `next/image` para imágenes.
+- `next/font` para las tres fuentes; `next/image` para imágenes.
 - SEO: metadatos completos, imagen Open Graph generada con `next/og` usando la identidad visual, `sitemap.xml`, `robots.txt`, JSON-LD de tipo `Person`.
 - Deploy en Vercel. El usuario todavía no tiene dominio: se publica en un subdominio de `vercel.app` y la URL base del sitio (metadatos, canonical, sitemap, imagen OG, JSON-LD) sale de una sola variable de entorno, para cambiarla cuando haya dominio propio.
 - Contenido (proyectos, sobre mí, habilidades, contacto) en archivos de datos tipados bajo `src/content/`.
@@ -181,8 +183,8 @@ Contradice el criterio limpio de §5.3.
 2. Otros proyectos: nombre, enlace, rubro, rol, año y stack de cada uno.
 3. Plásticos Florida: rol, año y qué enlace mostrar. El canonical del sitio apunta a `plasticosflorida.com.ar`, pero al 2026-10-23 ese dominio servía otro sitio desde otro servidor (no Vercel).
 4. ~~Servicios y proceso~~ — no van como sección (2026-10-25); lo que ofrece entra en el párrafo de Sobre mí.
-5. Texto o datos para "Sobre mí" (habilidades ya dadas el 2026-10-25).
-6. Canales de contacto (email, WhatsApp, LinkedIn, GitHub) y si quiere formulario.
+5. ~~"Sobre mí"~~ — el usuario pidió que lo redacte el constructor (2026-10-25); habilidades dadas por él. Queda a su revisión.
+6. Canales de contacto (email, ubicación, WhatsApp, LinkedIn, GitHub). Formulario: no (2026-10-25).
 7. Foto (opcional; por ahora no, 2026-10-25).
 8. Si está disponible para proyectos (solo entonces se muestra un indicador de disponibilidad).
 

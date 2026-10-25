@@ -22,6 +22,7 @@ describe('CopyButton', () => {
 
     expect(await screen.findByRole('status')).toHaveTextContent('Email copiado');
     expect(writeText).toHaveBeenCalledWith('[tu@email.com]');
+    expect(screen.getByRole('button')).toHaveTextContent('Copiado');
   });
 
   it('announces a failure when the clipboard rejects', async () => {
