@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { site } from '../src/content/site';
 
 test('hero shows the headline and both calls to action', async ({ page }) => {
   await page.goto('/');
@@ -17,10 +18,12 @@ test('smooth scroll is on when motion is allowed', async ({ page }) => {
   await expect(page.locator('html')).toHaveClass(/\blenis\b/);
 });
 
-test('no availability badge while site.available is not true', async ({ page }) => {
+test('availability badge follows site.available', async ({ page }) => {
   await page.goto('/');
+  const badge = page.locator('#inicio').getByText('Disponible para proyectos');
 
-  await expect(page.getByText('Disponible para proyectos')).toHaveCount(0);
+  if (site.available === true) await expect(badge).toBeVisible();
+  else await expect(badge).toHaveCount(0);
 });
 
 test('hero background shows slowly scrolling code, hidden from assistive tech', async ({ page }) => {
