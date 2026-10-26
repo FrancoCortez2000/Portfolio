@@ -1,5 +1,5 @@
 import { cacheLife } from 'next/cache';
-import { navItems, site } from '@/content/site';
+import { navItems, sectionHref, site } from '@/content/site';
 
 // Con Cache Components, la fecha actual se resuelve en caché (en el build), no en cada render.
 async function currentYear() {
@@ -25,7 +25,7 @@ export async function Footer() {
           <ul className="grid grid-cols-2 gap-3 font-mono text-xs tracking-[0.14em] uppercase">
             {navItems.map((item) => (
               <li key={item.id}>
-                <a href={`#${item.id}`} className="transition-colors hover:text-azul-claro">
+                <a href={sectionHref(item.id)} className="transition-colors hover:text-azul-claro">
                   {item.label}
                 </a>
               </li>
@@ -35,7 +35,7 @@ export async function Footer() {
 
         <div className="md:col-span-3 md:text-right">
           <a
-            href="#inicio"
+            href={sectionHref('inicio')}
             className="font-mono text-xs tracking-[0.14em] uppercase transition-colors hover:text-azul-claro"
           >
             Volver arriba ↑

@@ -2,7 +2,7 @@
 
 import { useLenis } from 'lenis/react';
 import { useEffect, useId, useRef, useState } from 'react';
-import type { navItems as NavItems } from '@/content/site';
+import { type navItems as NavItems, sectionHref } from '@/content/site';
 
 type MobileMenuProps = { items: typeof NavItems };
 
@@ -97,7 +97,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
                 <li key={item.id} className="border-b border-linea pb-2">
                   <a
                     ref={index === 0 ? firstLinkRef : undefined}
-                    href={`#${item.id}`}
+                    href={sectionHref(item.id)}
                     onClick={() => {
                       // Lenis se detiene con el menú abierto; hay que reactivarlo antes de que maneje el ancla.
                       lenis?.start();

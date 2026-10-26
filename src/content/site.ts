@@ -4,6 +4,12 @@
  */
 export type SectionId = 'inicio' | 'proyectos' | 'sobre-mi' | 'contacto';
 
+/**
+ * Enlace a una sección del inicio. La "/" hace que funcione también desde la página 404.
+ * Va en un <a> común y no en <Link>: en el inicio, Lenis anima el salto al ancla.
+ */
+export const sectionHref = (id: SectionId) => `/#${id}`;
+
 export const navItems: ReadonlyArray<{ id: Exclude<SectionId, 'inicio'>; label: string }> = [
   { id: 'proyectos', label: 'Proyectos' },
   { id: 'sobre-mi', label: 'Sobre mí' },

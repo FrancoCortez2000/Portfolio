@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { navItems, site } from '@/content/site';
+import { navItems, sectionHref, site } from '@/content/site';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { MobileMenu } from './MobileMenu';
 
@@ -24,7 +24,7 @@ export function Header() {
       className="fixed inset-x-0 top-0 z-40 h-(--header-h) border-b border-transparent transition-colors duration-300 ease-plano data-[scrolled=true]:border-linea data-[scrolled=true]:bg-papel"
     >
       <div className="mx-auto flex h-full max-w-360 items-center justify-between gap-6 px-4 md:px-8">
-        <a href="#inicio" className="font-display text-lg font-semibold tracking-tight">
+        <a href={sectionHref('inicio')} className="font-display text-lg font-semibold tracking-tight">
           {site.name}
         </a>
 
@@ -33,7 +33,7 @@ export function Header() {
             {navItems.map((item) => (
               <li key={item.id}>
                 <a
-                  href={`#${item.id}`}
+                  href={sectionHref(item.id)}
                   aria-current={active === item.id ? 'location' : undefined}
                   className="relative py-2 transition-colors hover:text-azul aria-[current=location]:text-azul"
                 >
@@ -46,7 +46,7 @@ export function Header() {
 
         <div className="flex items-center gap-4">
           <a
-            href="#contacto"
+            href={sectionHref('contacto')}
             className="hidden border border-tinta px-4 py-2 font-mono text-xs tracking-[0.14em] uppercase transition-colors hover:bg-tinta hover:text-papel md:inline-flex"
           >
             Hablemos

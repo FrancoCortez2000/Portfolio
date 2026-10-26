@@ -2,15 +2,24 @@ import type { Metadata } from 'next';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
+import { site } from '@/content/site';
 import { fontVariables } from '@/lib/fonts';
+import { personJsonLd } from '@/lib/json-ld';
 import { getSiteUrl } from '@/lib/site-url';
 import 'lenis/dist/lenis.css';
 import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: 'Franco Cortez — Diseño y desarrollo web',
+  title: `${site.name} — ${site.role}`,
+  description: site.description,
+  openGraph: { type: 'website', locale: 'es_AR', siteName: site.name },
+  twitter: { card: 'summary_large_image' },
+  alternates: { canonical: '/' },
 };
+
+// `<` escapado: el JSON va dentro de un <script> y no debe poder cerrarlo.
+const jsonLd = JSON.stringify(personJsonLd(site, getSiteUrl())).replace(/</g, '\\u003c');
 
 // Las entradas solo ocultan contenido con JavaScript y IntersectionObserver (clase `js`).
 const markJs = "if ('IntersectionObserver' in window) document.documentElement.classList.add('js')";
@@ -20,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="es-AR" className={fontVariables} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: markJs }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       </head>
       <body className="bg-papel text-tinta antialiased">
         <SmoothScroll>
