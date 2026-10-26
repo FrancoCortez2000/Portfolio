@@ -39,6 +39,8 @@ export function useInView<T extends Element>({
       { rootMargin },
     );
     observer.observe(el);
+    // Avisa al script del layout que las entradas funcionan: ya no hace falta mostrar todo de una.
+    document.documentElement.dataset.revealsLive = '';
     return () => observer.disconnect();
   }, [ref, rootMargin, once]);
 

@@ -22,7 +22,12 @@ export const metadata: Metadata = {
 const jsonLd = JSON.stringify(personJsonLd(site, getSiteUrl())).replace(/</g, '\\u003c');
 
 // Las entradas solo ocultan contenido con JavaScript y IntersectionObserver (clase `js`).
-const markJs = "if ('IntersectionObserver' in window) document.documentElement.classList.add('js')";
+// Si a los 3 s ninguna entrada empezó a observar (el JS no cargó o falló), se quita la clase y todo se ve.
+const markJs = `if ('IntersectionObserver' in window) {
+  const root = document.documentElement;
+  root.classList.add('js');
+  setTimeout(() => { if (!('revealsLive' in root.dataset)) root.classList.remove('js'); }, 3000);
+}`;
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (

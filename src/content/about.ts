@@ -13,7 +13,7 @@ export interface SkillGroup {
 export const about: { bio: string[]; photo: StaticImageData | null; skills: SkillGroup[] } = {
   bio: [
     'Soy Franco Cortez, desarrollador web. Diseño y desarrollo sitios y aplicaciones de principio a fin: desde la idea y el diseño de cada pantalla hasta el código y la puesta en línea.',
-    'Hago sitios para empresas y comercios, y aplicaciones web a medida. Trabajo con React, Next.js y Tailwind CSS en el frontend, y con Node.js, Laravel o Supabase del lado del servidor. Me importa que cada proyecto cargue rápido, se vea bien en cualquier pantalla y sea fácil de usar.',
+    'Hago sitios institucionales y aplicaciones web a medida. Trabajo con React, Next.js y Tailwind CSS en el frontend, y con Node.js, Laravel o Supabase del lado del servidor. Me importa que cada proyecto cargue rápido, se vea bien en cualquier pantalla y sea fácil de usar.',
   ],
   photo: null,
   skills: [
