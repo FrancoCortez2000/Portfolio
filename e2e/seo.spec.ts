@@ -30,6 +30,15 @@ test('the Open Graph image is a PNG', async ({ page, request }) => {
   expect(image.headers()['content-type']).toBe('image/png');
 });
 
+test('the page declares a favicon that is served', async ({ page, request }) => {
+  await page.goto('/');
+  const href = await page.locator('link[rel="icon"]').first().getAttribute('href');
+  const icon = await request.get(href!);
+
+  expect(icon.status()).toBe(200);
+  expect(icon.headers()['content-type']).toBe('image/png');
+});
+
 test('the page carries Person structured data', async ({ page }) => {
   await page.goto('/');
   const json = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
