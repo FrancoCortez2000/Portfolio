@@ -1,34 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Franco Cortez
 
-## Getting Started
+Mi sitio personal como desarrollador Full Stack: proyectos, sobre mí, formación y contacto.
 
-First, run the development server:
+## Proyectos que muestra
+
+Son proyectos demostrativos que hice para el portfolio.
+
+- **[Plásticos Florida](https://plasticos-florida.vercel.app/)**: rediseño del sitio de una fábrica de productos plásticos, con catálogo y contacto. Next.js y Tailwind CSS.
+- **[El Galpón](https://el-galpon-psi.vercel.app/)**: pedidos online para una hamburguesería, con carrito, seguimiento del pedido y panel de administración. JavaScript y Supabase.
+- **[FABRIL](https://fabril-test.vercel.app/)**: gestión de producción, stock, compras y costos para pequeñas fábricas. Next.js, TypeScript, Supabase y PostgreSQL.
+
+## Tecnologías
+
+- [Next.js 16](https://nextjs.org) (App Router) y React 19
+- TypeScript
+- Tailwind CSS v4
+- [Lenis](https://lenis.darkroom.engineering/) para el desplazamiento suave
+- Vitest, Testing Library y Playwright para las pruebas
+
+## Detalles
+
+- **Contenido separado del diseño.** Los textos y datos están en `src/content/`, así que para actualizar el sitio no hace falta tocar los componentes.
+- **Funciona sin JavaScript.** Si los scripts no cargan, el contenido se muestra igual, sin las animaciones de entrada.
+- **Respeta "reducir movimiento".** Si el sistema lo tiene activado, se desactivan las animaciones y el desplazamiento suave.
+- **SEO.** Metadatos, imagen para compartir en redes generada por el sitio, sitemap, robots y datos estructurados (JSON-LD).
+- **Accesibilidad.** Se revisa automáticamente con axe en las pruebas de Playwright.
+
+## Cómo correrlo
+
+Requiere Node.js 20.9 o superior.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+El sitio queda en http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Compila para producción |
+| `npm test` | Pruebas de componentes y lógica (Vitest) |
+| `npm run e2e` | Pruebas de la página completa en escritorio y celular (Playwright) |
+| `npm run lint` | Revisión de código con ESLint |
+| `npm run check:content` | Verifica que no queden datos de ejemplo sin completar |
+| `npm run capture` | Regenera las capturas de los proyectos |
 
-## Learn More
+La primera vez que se corren las pruebas de Playwright hay que instalar el navegador con `npx playwright install chromium`.
 
-To learn more about Next.js, take a look at the following resources:
+## Pruebas
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Componentes y lógica:** pruebas con Vitest y Testing Library que revisan componentes y funciones por separado, sin abrir un navegador.
+- **Página completa:** Playwright recorre el sitio en escritorio (1440 px) y en un celular (Pixel 7). Revisa la navegación, el contacto, el SEO, que nada se desborde entre 360 y 1440 px, la accesibilidad, el modo de movimiento reducido y el sitio sin JavaScript.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Publicación
 
-## Deploy on Vercel
+Está pensado para [Vercel](https://vercel.com). En producción, el build corre antes `npm run check:content`: si quedó algún dato de ejemplo, la publicación se cancela.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+La variable `NEXT_PUBLIC_SITE_URL` es opcional (ver `.env.example`). Si no está, se usa la dirección que asigna Vercel.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Estructura
+
+```
+src/
+  app/          páginas, metadatos, imagen para compartir, sitemap y robots
+  components/   secciones, componentes de proyectos, animaciones y UI
+  content/      textos y datos del sitio
+  hooks/        hooks de React
+  lib/          funciones auxiliares
+e2e/            pruebas de Playwright
+scripts/        build para Vercel y captura de pantallas
+```
