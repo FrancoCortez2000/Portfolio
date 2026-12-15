@@ -9,10 +9,10 @@ export function Hero() {
   return (
     <Section id="inicio" className="flex min-h-svh flex-col pt-(--header-h)">
       <HeroBackground />
-      <div className="relative mx-auto flex w-full max-w-360 flex-1 flex-col justify-center px-4 py-16 md:px-8 md:py-24">
+      <div className="relative mx-auto flex w-full max-w-400 flex-1 flex-col justify-center px-4 py-16 md:px-8 md:py-24 xl:px-12">
         {site.available === true && (
           <Reveal immediate>
-            <p className="mb-8 flex items-center gap-2 text-sm font-medium">
+            <p className="mb-8 flex items-center gap-2 text-sm font-medium md:text-base">
               <span aria-hidden="true" className="size-2 rounded-full bg-azul" />
               Disponible para proyectos
             </p>
@@ -24,12 +24,12 @@ export function Hero() {
           id="inicio-title"
           immediate
           className="font-display text-hero font-semibold"
-          lines={['Diseño y desarrollo', 'sitios web y aplicaciones.']}
+          lines={['Desarrollador', 'Full Stack.']}
         />
 
         <Reveal immediate delay={500} className="mt-8 md:mt-10">
-          <p className="max-w-[34rem] text-lg leading-relaxed text-balance text-tinta-suave md:text-xl">
-            Pensados para cada proyecto y para las personas que los van a usar.
+          <p className="max-w-[44rem] text-lg leading-relaxed text-balance text-tinta-suave md:text-2xl">
+            Busco sumarme a un equipo de desarrollo. También tomo proyectos freelance.
           </p>
         </Reveal>
 

@@ -28,7 +28,7 @@ export default function Image() {
       >
         <div style={{ fontSize: 128, lineHeight: 1, letterSpacing: '-0.04em' }}>{site.name}</div>
         <div style={{ marginTop: 32, fontSize: 44, color: '#575551', letterSpacing: '-0.01em' }}>
-          Diseño y desarrollo de sitios web y aplicaciones.
+          {site.role}
         </div>
       </div>
     ),

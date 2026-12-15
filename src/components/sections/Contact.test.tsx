@@ -24,6 +24,18 @@ describe('Contact', () => {
     expect(screen.queryByRole('form')).not.toBeInTheDocument();
   });
 
+  it('speaks to recruiters first, leaving room for freelance projects', () => {
+    render(<Contact data={data} />);
+
+    expect(
+      screen.getByText('Si tenés una búsqueda abierta o un proyecto en mente, escribime y lo charlamos.'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: '¿Buscás un desarrollador para tu equipo?' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Escribime y coordinamos una charla.')).toBeInTheDocument();
+  });
+
   it('shows the location only when it is set', () => {
     const { unmount } = render(<Contact data={data} />);
     expect(screen.getByText('Córdoba, Argentina')).toBeInTheDocument();
@@ -62,6 +74,18 @@ describe('Contact', () => {
       'https://www.linkedin.com/in/ejemplo',
     );
     expect(screen.getByRole('link', { name: 'WhatsApp (se abre en una pestaña nueva)' })).toHaveAttribute(
+      'href',
+      'https://wa.me/5491112345678',
+    );
+  });
+
+  it('offers WhatsApp in the call to action only when it is set', () => {
+    const { unmount } = render(<Contact data={data} />);
+    expect(screen.queryByRole('link', { name: /Escribime por WhatsApp/ })).not.toBeInTheDocument();
+    unmount();
+
+    render(<Contact data={{ ...data, whatsapp: '5491112345678' }} />);
+    expect(screen.getByRole('link', { name: /Escribime por WhatsApp/ })).toHaveAttribute(
       'href',
       'https://wa.me/5491112345678',
     );

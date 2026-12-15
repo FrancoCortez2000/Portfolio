@@ -19,7 +19,7 @@ test('nav lists the page sections in order, each pointing to a section that exis
   test.skip(isMobile, 'La navegación de escritorio no se muestra en móvil');
   await page.goto('/');
   const links = page.getByRole('navigation', { name: 'Principal' }).getByRole('link');
-  await expect(links).toHaveText(['Proyectos', 'Sobre mí', 'Contacto']);
+  await expect(links).toHaveText(['Proyectos', 'Sobre mí', 'Estudios', 'Contacto']);
   // Los enlaces van a "/#seccion" para funcionar también desde la página 404.
   for (const href of await links.evaluateAll((els) => els.map((el) => el.getAttribute('href')!))) {
     await expect(page.locator(new URL(href, page.url()).hash)).toHaveCount(1);

@@ -15,7 +15,7 @@ export function ButtonLink({ href, variant, className, children }: Props) {
       <a
         href={href}
         className={cx(
-          'inline-flex items-center justify-center bg-tinta px-7 py-4 font-medium text-papel transition-colors duration-300 ease-plano hover:bg-azul',
+          'inline-flex items-center justify-center rounded-full bg-tinta px-7 py-4 font-medium text-papel transition-colors duration-300 ease-plano hover:bg-azul',
           className,
         )}
       >

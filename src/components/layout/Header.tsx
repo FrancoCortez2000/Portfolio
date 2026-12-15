@@ -21,15 +21,15 @@ export function Header() {
   return (
     <header
       data-scrolled={scrolled}
-      className="fixed inset-x-0 top-0 z-40 h-(--header-h) border-b border-transparent transition-colors duration-300 ease-plano data-[scrolled=true]:border-linea data-[scrolled=true]:bg-papel"
+      className="fixed inset-x-0 top-0 z-40 h-(--header-h) border-b border-linea transition-colors duration-300 ease-plano data-[scrolled=true]:bg-papel"
     >
-      <div className="mx-auto flex h-full max-w-360 items-center justify-between gap-6 px-4 md:px-8">
-        <a href={sectionHref('inicio')} className="font-display text-lg font-semibold tracking-tight">
+      <div className="mx-auto flex h-full max-w-400 items-center justify-between gap-6 px-4 md:px-8 xl:px-12">
+        <a href={sectionHref('inicio')} className="font-display text-xl font-semibold tracking-tight whitespace-nowrap md:text-2xl">
           {site.name}
         </a>
 
-        <nav aria-label="Principal" className="hidden md:block">
-          <ul className="flex items-center gap-8 font-mono text-xs tracking-[0.14em] uppercase">
+        <nav aria-label="Principal" className="hidden lg:block">
+          <ul className="flex items-center gap-10 font-mono text-sm tracking-[0.12em] whitespace-nowrap uppercase">
             {navItems.map((item) => (
               <li key={item.id}>
                 <a
@@ -47,7 +47,7 @@ export function Header() {
         <div className="flex items-center gap-4">
           <a
             href={sectionHref('contacto')}
-            className="hidden border border-tinta px-4 py-2 font-mono text-xs tracking-[0.14em] uppercase transition-colors hover:bg-tinta hover:text-papel md:inline-flex"
+            className="hidden rounded-full border border-tinta px-5 py-2.5 font-mono text-sm tracking-[0.12em] uppercase transition-colors hover:bg-tinta hover:text-papel lg:inline-flex"
           >
             Hablemos
           </a>

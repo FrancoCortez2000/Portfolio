@@ -12,19 +12,19 @@ export function Hero() {
   return (
     <Section id="inicio" className="flex min-h-svh flex-col">
       <HeroBackground />
-      <div className="relative mx-auto flex w-full max-w-360">
+      <div className="relative mx-auto flex w-full max-w-400">
         <RevealText
           as="h1"
           id="inicio-title"
           immediate
           className="font-display text-hero font-semibold"
-          lines={['Diseño y desarrollo', 'sitios web y aplicaciones.']}
+          lines={['Desarrollador', 'Full Stack.']}
         />
 
         <Reveal immediate delay={500} className="mt-8 md:mt-10">
-          <p className="max-w-[34rem] text-lg text-balance">
-            Pensados para cada proyecto y para las personas
-            que los van a usar.
+          <p className="max-w-[44rem] text-lg text-balance">
+            Busco sumarme a un equipo de desarrollo.
+            También tomo proyectos freelance.
           </p>
         </Reveal>
 

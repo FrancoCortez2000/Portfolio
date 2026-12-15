@@ -19,3 +19,17 @@ export interface Project {
   device?: 'browser' | 'phone';
   images?: { desktop: StaticImageData; mobile: StaticImageData };
 }
+
+export interface Certification {
+  /** Plataforma del curso, p. ej. "Udemy". */
+  platform: string;
+  title: string;
+  /** Se muestran como "por A, B". */
+  instructors: string[];
+  /** Fecha del certificado, en formato AAAA-MM-DD. */
+  date: string;
+  /** Duración del curso en horas, como figura en el certificado. */
+  hours: number;
+  /** Enlace de verificación del certificado. */
+  url: string;
+}

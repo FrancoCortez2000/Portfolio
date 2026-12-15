@@ -40,7 +40,7 @@ export function HeroBackground() {
     <div
       aria-hidden="true"
       data-nosnippet
-      className="hero-code pointer-events-none absolute inset-y-0 right-0 left-0 grid gap-12 overflow-hidden px-4 select-none md:left-[44%] md:grid-cols-2 md:px-8"
+      className="hero-code pointer-events-none absolute inset-y-0 right-0 left-0 grid gap-12 overflow-hidden px-4 select-none md:left-[44%] md:grid-cols-2 md:px-8 xl:px-12"
     >
       {heroCode.map((source, i) => (
         <div key={i} className={cx('overflow-hidden', i > 0 && 'hidden md:block')}>

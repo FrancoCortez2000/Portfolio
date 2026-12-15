@@ -13,12 +13,12 @@ export async function Footer() {
 
   return (
     <footer className="bg-tinta text-papel [&_:focus-visible]:outline-azul-claro">
-      <div className="mx-auto grid max-w-360 gap-10 border-t border-papel/15 px-4 py-12 md:grid-cols-12 md:px-8">
+      <div className="mx-auto grid max-w-400 gap-10 border-t border-papel/15 px-4 py-12 md:grid-cols-12 md:px-8 xl:px-12">
         <div className="md:col-span-5">
           <p className="font-display text-2xl font-semibold tracking-tight">
             {site.name}
           </p>
-          <p className="mt-2 font-mono text-xs tracking-[0.14em] text-papel/70 uppercase">{site.role}</p>
+          <p className="mt-2 font-mono text-xs tracking-[0.14em] text-papel/70 uppercase">Diseño y desarrollo web</p>
         </div>
 
         <nav aria-label="Pie de página" className="md:col-span-4">

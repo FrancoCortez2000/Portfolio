@@ -1,6 +1,9 @@
 /*
  * "Sobre mí". La bio la redactó el constructor a pedido del usuario, solo con datos
- * conocidos: su rol en los proyectos, su stack y el foco en web y apps.
+ * conocidos: su rol (diseño y desarrollo de punta a punta, APIs y bases de datos incluidas, con
+ * cada proyecto publicado; "celular" = sitios responsivos, no apps nativas) y el
+ * alcance de sus tres proyectos (sitio de empresa, pedidos online, gestión de una fábrica).
+ * Las herramientas van solo en la tarjeta de habilidades, sin repetirlas en el texto.
  * Las habilidades son las que indicó el usuario.
  */
 import type { StaticImageData } from 'next/image';
@@ -12,8 +15,9 @@ export interface SkillGroup {
 
 export const about: { bio: string[]; photo: StaticImageData | null; skills: SkillGroup[] } = {
   bio: [
-    'Soy Franco Cortez, desarrollador web. Diseño y desarrollo sitios y aplicaciones de principio a fin: desde la idea y el diseño de cada pantalla hasta el código y la puesta en línea.',
-    'Hago sitios institucionales y aplicaciones web a medida. Trabajo con React, Next.js y Tailwind CSS en el frontend, y con Node.js, Laravel o Supabase del lado del servidor. Me importa que cada proyecto cargue rápido, se vea bien en cualquier pantalla y sea fácil de usar.',
+    'Soy desarrollador Full Stack: diseño y desarrollo sitios web y aplicaciones, desde la interfaz hasta la base de datos.',
+    'Me ocupo del proceso completo: diseño la interfaz, programo el frontend y el backend, desarrollo las APIs, integro la base de datos y dejo cada proyecto publicado y funcionando, tanto en computadora como en celular.',
+    'Mis proyectos van desde el sitio de una empresa hasta sistemas completos, como pedidos online con panel de administración o la gestión de producción, stock y costos de una fábrica.',
   ],
   photo: null,
   skills: [

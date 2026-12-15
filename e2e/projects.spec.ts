@@ -1,31 +1,32 @@
 import { expect, test } from '@playwright/test';
 
-test('Plásticos Florida comes first and El Galpón second', async ({ page }) => {
+test('projects appear in order: Plásticos Florida, El Galpón, FABRIL', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.locator('#proyectos article h3')).toHaveText(['Plásticos Florida', 'El Galpón']);
+  await expect(page.locator('#proyectos article h3')).toHaveText(['Plásticos Florida', 'El Galpón', 'FABRIL']);
 });
 
-test('plates link to the live sites', async ({ page }) => {
+test('cards link to the live sites', async ({ page }) => {
   await page.goto('/');
   const links = page.locator('#proyectos article').getByRole('link', { name: /Ver sitio/ });
 
-  await expect(links).toHaveCount(2);
+  await expect(links).toHaveCount(3);
   await expect(links.nth(0)).toHaveAttribute('href', 'https://plasticos-florida.vercel.app/');
   await expect(links.nth(1)).toHaveAttribute('href', 'https://el-galpon-psi.vercel.app/');
+  await expect(links.nth(2)).toHaveAttribute('href', 'https://fabril-test.vercel.app/');
 });
 
-test('hovering a plate scrolls the screenshot', async ({ page, isMobile }) => {
+test('hovering a card scrolls the screenshot', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Solo con mouse');
   await page.goto('/');
-  const plate = page.locator('#proyectos article').first();
+  const card = page.locator('#proyectos article').first();
 
   await expect
     .poll(
       async () => {
         // Se repite el hover: si la página se recarga o se mueve (servidor en frío), el navegador lo pierde.
-        await plate.hover();
-        const transform = await plate.locator('.frame-shot').evaluate((el) => getComputedStyle(el).transform);
+        await card.hover();
+        const transform = await card.locator('.frame-shot').evaluate((el) => getComputedStyle(el).transform);
         const matrix = transform.match(/matrix\(([^)]+)\)/);
         return matrix ? Number(matrix[1].split(',')[5]) : 0;
       },

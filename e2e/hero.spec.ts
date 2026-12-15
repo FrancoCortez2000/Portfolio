@@ -5,8 +5,10 @@ test('hero shows the headline and both calls to action', async ({ page }) => {
   await page.goto('/');
   const hero = page.locator('#inicio');
 
+  await expect(hero.getByRole('heading', { level: 1, name: 'Desarrollador Full Stack.' })).toBeVisible();
+  // El código decorativo del fondo repite el texto: se busca el párrafo visible.
   await expect(
-    hero.getByRole('heading', { level: 1, name: 'Diseño y desarrollo sitios web y aplicaciones.' }),
+    hero.locator('p').filter({ hasText: 'Busco sumarme a un equipo de desarrollo. También tomo proyectos freelance.' }),
   ).toBeVisible();
   await expect(hero.getByRole('link', { name: 'Ver proyectos' })).toHaveAttribute('href', '#proyectos');
   await expect(hero.getByRole('link', { name: /Contacto/ })).toHaveAttribute('href', '#contacto');

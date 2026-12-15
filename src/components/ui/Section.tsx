@@ -4,12 +4,14 @@ import { cx } from '@/lib/cx';
 type SectionProps = {
   id: SectionId;
   tone?: 'papel' | 'tinta';
+  /** Línea fina arriba que se desvanece hacia las puntas, para separarla de la anterior. */
+  divider?: boolean;
   className?: string;
   children: React.ReactNode;
 };
 
 /** Sección de la página. Su título debe llevar el id `<id>-title`. */
-export function Section({ id, tone = 'papel', className, children }: SectionProps) {
+export function Section({ id, tone = 'papel', divider, className, children }: SectionProps) {
   return (
     <section
       id={id}
@@ -21,6 +23,13 @@ export function Section({ id, tone = 'papel', className, children }: SectionProp
         className,
       )}
     >
+      {divider && (
+        <span
+          aria-hidden="true"
+          data-divider=""
+          className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-linea to-transparent"
+        />
+      )}
       {children}
     </section>
   );

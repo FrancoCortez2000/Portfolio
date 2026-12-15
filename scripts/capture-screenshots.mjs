@@ -9,6 +9,7 @@ import { chromium } from '@playwright/test';
 const PROJECTS = [
   { slug: 'plasticos-florida', url: 'https://plasticos-florida.vercel.app/' },
   { slug: 'el-galpon', url: 'https://el-galpon-psi.vercel.app/' },
+  { slug: 'fabril', url: 'https://fabril-test.vercel.app/' },
 ];
 
 const QUALITY = 82;
@@ -32,7 +33,8 @@ async function scrollThrough(page) {
   });
   await page.waitForTimeout(1500);
   // Los iframes diferidos (p. ej. un mapa) arrancan recién al verse: esperar a que terminen.
-  await page.waitForLoadState('networkidle');
+  // Si la página nunca deja de pedir datos (un carrusel, un video), se sigue igual.
+  await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {});
   await Promise.all(page.frames().map((frame) => frame.waitForLoadState('load')));
   await page.waitForTimeout(2000);
   await page.evaluate(() => window.scrollTo(0, 0));

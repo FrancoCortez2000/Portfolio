@@ -62,7 +62,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
         aria-expanded={open}
         aria-controls={dialogId}
         onClick={() => setOpen(true)}
-        className="-mr-2 flex size-11 flex-col items-center justify-center gap-1.5 md:hidden"
+        className="-mr-2 flex size-11 flex-col items-center justify-center gap-1.5 lg:hidden"
       >
         <span className="sr-only">Abrir menú</span>
         <span aria-hidden="true" className="h-px w-6 bg-current" />
@@ -103,11 +103,8 @@ export function MobileMenu({ items }: MobileMenuProps) {
                       lenis?.start();
                       close({ restoreFocus: false });
                     }}
-                    className="flex items-baseline gap-4 font-display text-5xl leading-tight font-semibold tracking-tight"
+                    className="block font-display text-5xl leading-tight font-semibold tracking-tight"
                   >
-                    <span aria-hidden="true" className="font-mono text-xs font-normal text-tinta-suave">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
                     {item.label}
                   </a>
                 </li>

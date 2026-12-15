@@ -2,7 +2,7 @@
  * Datos del sitio. Los valores entre corchetes son marcadores: los reemplaza
  * el contenido real del usuario (ver `npm run check:content`).
  */
-export type SectionId = 'inicio' | 'proyectos' | 'sobre-mi' | 'contacto';
+export type SectionId = 'inicio' | 'proyectos' | 'sobre-mi' | 'formacion' | 'contacto';
 
 /**
  * Enlace a una sección del inicio. La "/" hace que funcione también desde la página 404.
@@ -13,6 +13,7 @@ export const sectionHref = (id: SectionId) => `/#${id}`;
 export const navItems: ReadonlyArray<{ id: Exclude<SectionId, 'inicio'>; label: string }> = [
   { id: 'proyectos', label: 'Proyectos' },
   { id: 'sobre-mi', label: 'Sobre mí' },
+  { id: 'formacion', label: 'Estudios' },
   { id: 'contacto', label: 'Contacto' },
 ];
 
@@ -31,12 +32,14 @@ export const site: {
   available: boolean | null;
 } = {
   name: 'Franco Cortez',
-  role: 'Diseño y desarrollo web',
-  description: 'Franco Cortez — diseño y desarrollo de sitios web y aplicaciones a medida.',
-  email: '[tu@email.com]',
+  role: 'Desarrollador Full Stack',
+  description:
+    'Franco Cortez, desarrollador Full Stack: diseño y desarrollo sitios web y aplicaciones, desde la interfaz hasta la base de datos.',
+  email: 'francocortez75@gmail.com',
   location: 'Buenos Aires, Argentina',
-  whatsapp: '[549XXXXXXXXXX]',
-  linkedin: '[https://www.linkedin.com/in/tu-usuario]',
-  github: '[https://github.com/tu-usuario]',
+  // 11 4979-1479 en formato internacional: 54 (Argentina) + 9 (celular) + 11 (Buenos Aires).
+  whatsapp: '5491149791479',
+  linkedin: 'https://www.linkedin.com/in/franco-cortez-6ab3a8312/',
+  github: 'https://github.com/FrancoCortez2000',
   available: true,
 };

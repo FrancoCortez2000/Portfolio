@@ -19,6 +19,14 @@ test('section links on the 404 page lead to the home page sections', async ({ pa
   for (const href of hrefs) expect(href).toMatch(/^\/#[a-z-]+$/);
 });
 
+test('the title shown by Google and LinkedIn names the role', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page).toHaveTitle('Franco Cortez — Desarrollador Full Stack');
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /desarrollador Full Stack/);
+  await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', /a medida/);
+});
+
 test('the Open Graph image is a PNG', async ({ page, request }) => {
   await page.goto('/');
   const content = await page.locator('meta[property="og:image"]').getAttribute('content');
